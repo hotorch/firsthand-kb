@@ -1,0 +1,26 @@
+# 비공개 자료는 기본으로 git 밖에 둔다.
+# 원격 저장소가 비공개이고 이력과 백업이 필요하면 아래 네 줄을 지운다.
+inbox/confidential/*
+!inbox/confidential/.gitkeep
+sources/confidential/*
+!sources/confidential/.gitkeep
+
+# 나에 대한 것(me/)도 기본으로 git 밖에 둔다. 레포를 공개해도 프로필이 따라 올라가지 않는다.
+# 원격 저장소가 비공개이고 me/도 이력과 백업에 넣고 싶으면 아래 두 줄을 지운다.
+me/*
+!me/.gitkeep
+
+# 큰 원문 파일은 내 컴퓨터에만 둔다. 정리본(.md)은 git에 들어간다.
+sources/**/raw/*.mp4
+sources/**/raw/*.mov
+sources/**/raw/*.mp3
+sources/**/raw/*.m4a
+sources/**/raw/*.wav
+sources/**/raw/*.zip
+
+# 도구가 만드는 것
+__pycache__/
+.DS_Store
+.obsidian/workspace*
+AGENTS.override.md
+.claude/settings.local.json
