@@ -12,18 +12,14 @@
 | 5. 돌아옴 | 일주일 뒤 결과(저장 112)를 적었다. 노트가 `tested`가 됐고, 주장이 "저장이 목표일 때"로 좁아졌다 | 같은 노트의 "써 본 기록" |
 
 지금은 두 번째 바퀴가 돌고 있다. 노트의 "아직 모르는 것"이 다음 결과물
-(`outputs/reels/2026-12-05-desk-setup-reel.md`)의 예상이 됐고, 결과를 기다린다.
-이 릴스의 `check`는 2099년으로 적어 두었다. 볼 날이 지나면 `check`가 주의를 띄우는데, 예시가 언제 열려도
-주의 없이 보이게 하려고 일부러 멀리 둔 것이다. 내 결과물에는 실제로 볼 날(보통 올린 지 일주일 뒤)을 적는다.
+(`outputs/reels/2026-12-05-desk-setup-reel.md`)의 예상이 됐고, 결과를 기다린다. 이 릴스의 볼 날(`check`)은
+예시가 언제 열려도 주의가 뜨지 않게 2099년으로 적었다. 내 결과물에는 실제로 볼 날을 적는다.
 `notes/one-idea-per-carousel.md`는 아직 한 번도 쓰지 않은 `seed`다.
 
 직접 해 보려면 레포 맨 위에서 이렇게 친다.
 
 ```bash
 python3 kb.py --root docs/example search "후킹"
-```
-
-```bash
 python3 kb.py --root docs/example check
 ```
 
