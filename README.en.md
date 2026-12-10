@@ -193,7 +193,7 @@ happens on a day the machine was asleep, is not yet known. If you schedule it, r
 once a day, and dropping files into `inbox/` is all you need to do.
 
 ```bash
-claude -p "/kb-in" --permission-mode manual --allowedTools "Read" "Write" "Edit" "Glob" "Grep" "Bash(python3 kb.py:*)" "Bash(git status:*)" "Bash(git add:*)" "Bash(git commit:*)" "Bash(git rm wiki/*)"
+claude -p "/kb-in" --model sonnet --permission-mode manual --allowedTools "Read" "Write" "Edit" "Glob" "Grep" "Bash(python3 kb.py:*)" "Bash(git status:*)" "Bash(git add:*)" "Bash(git commit:*)" "Bash(git rm wiki/*)"
 ```
 
 The only shell commands allowed are `python3 kb.py` and four git commands. `--permission-mode manual` is what makes
@@ -207,11 +207,13 @@ for use across several machines are in section 4 of [docs/connect.md](docs/conne
 **What it costs.** In testing, filing five or six short texts took one to two minutes and cost $0.30 to $0.50 at list
 price on a mid-tier model (`--model sonnet`), as of December 2026. On a day `inbox/` is empty the agent still starts
 once, which costs close to $0.20. On a subscription it uses up your usage limit instead of money. The command above
-names no model, so it runs on that machine's default. If the default is a large model the cost roughly doubles, so
-adding `--model sonnet` is the better choice.
+names the model it was tested with (`--model sonnet`). Without it, it runs on that machine's default model, and if the
+default is a large model the cost roughly doubles.
 
-**When it breaks.** Nothing tells you when the scheduled run breaks. If files sit in `inbox/` for days, or the log file
-has no new report, it has broken. That is also what happens when a Claude Code option is renamed.
+**When it breaks.** Nothing tells you when the scheduled run breaks. If the log file (`$HOME/kb-in.log` in the
+`docs/connect.md` example) has no new report, or files sit in `inbox/` for days, it has broken. That is also what happens
+when a Claude Code option is renamed. If a run stopped partway, `python3 kb.py check` lists originals that were moved
+but have no digest.
 
 ### Now and then
 

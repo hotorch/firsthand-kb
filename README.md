@@ -178,7 +178,7 @@ Claude Code에서 만들고 시험했다. Codex는 찾기와 MCP 연결까지, H
 `inbox/`에 넣기만 해도 정리된다.
 
 ```bash
-claude -p "/kb-in" --permission-mode manual --allowedTools "Read" "Write" "Edit" "Glob" "Grep" "Bash(python3 kb.py:*)" "Bash(git status:*)" "Bash(git add:*)" "Bash(git commit:*)" "Bash(git rm wiki/*)"
+claude -p "/kb-in" --model sonnet --permission-mode manual --allowedTools "Read" "Write" "Edit" "Glob" "Grep" "Bash(python3 kb.py:*)" "Bash(git status:*)" "Bash(git add:*)" "Bash(git commit:*)" "Bash(git rm wiki/*)"
 ```
 
 허락하는 셸 명령은 `python3 kb.py`와 git 넷이다. `--permission-mode manual`이 있어야 이 목록 밖의 명령이 막힌다.
@@ -190,11 +190,12 @@ claude -p "/kb-in" --permission-mode manual --allowedTools "Read" "Write" "Edit"
 
 **드는 것.** 시험에서는 짧은 글 대여섯 건을 넣는 데 1~2분이 걸렸고, 중간 등급 모델(`--model sonnet`)의 목록 가격으로
 0.3~0.5달러가 들었다(2026년 12월 기준). `inbox/`가 빈 날에도 에이전트가 한 번 뜨므로 0.2달러 가까이 든다. 구독제라면
-돈 대신 사용 한도가 준다. 위 명령은 모델을 적지 않아서 그 기기의 기본 모델로 돈다. 기본이 큰 모델이면 값이 두 배쯤
-되므로 `--model sonnet`을 붙이는 편이 낫다.
+돈 대신 사용 한도가 준다. 위 명령에는 시험한 모델(`--model sonnet`)을 적어 두었다. 빼면 그 기기의 기본 모델로
+돌고, 기본이 큰 모델이면 값이 두 배쯤 든다.
 
-**깨졌을 때.** 예약이 깨져도 알려 주는 것은 없다. `inbox/`의 파일이 며칠째 그대로이거나 로그 파일에 새 보고가 없으면
-깨진 것이다. Claude Code의 옵션 이름이 바뀌었을 때도 그렇게 된다.
+**깨졌을 때.** 예약이 깨져도 알려 주는 것은 없다. 로그 파일(`docs/connect.md`의 예에서는 `$HOME/kb-in.log`)에
+새 보고가 없거나 `inbox/`의 파일이 며칠째 그대로이면 깨진 것이다. Claude Code의 옵션 이름이 바뀌었을 때도 그렇게
+된다. 실행이 중간에 끊겼다면 `python3 kb.py check`가 원문만 옮겨지고 정리본이 없는 항목을 알려 준다.
 
 ### 가끔 볼 것
 

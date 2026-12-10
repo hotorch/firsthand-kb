@@ -117,7 +117,7 @@ hermes mcp add kb --url http://127.0.0.1:8765/mcp
 `kb-in`은 묻지 않고 끝까지 가도록 썼다. Claude Code에서는 이렇게 부른다.
 
 ```bash
-claude -p "/kb-in" --permission-mode manual --allowedTools "Read" "Write" "Edit" "Glob" "Grep" "Bash(python3 kb.py:*)" "Bash(git status:*)" "Bash(git add:*)" "Bash(git commit:*)" "Bash(git rm wiki/*)"
+claude -p "/kb-in" --model sonnet --permission-mode manual --allowedTools "Read" "Write" "Edit" "Glob" "Grep" "Bash(python3 kb.py:*)" "Bash(git status:*)" "Bash(git add:*)" "Bash(git commit:*)" "Bash(git rm wiki/*)"
 ```
 
 허락하는 셸 명령은 `python3 kb.py`와 git 넷이다. Claude Code가 원래 묻지 않는 읽기 명령(`ls`, `cat` 등)은
@@ -148,7 +148,7 @@ claude -p "/kb-in" --permission-mode manual --allowedTools "Read" "Write" "Edit"
 폴더를 정하고 `claude`는 전체 경로로 적는다(`which claude`가 알려 준다). cron이라면 이런 줄이 된다.
 
 ```bash
-0 7 * * * cd /절대/경로/my-kb && /절대/경로/claude -p "/kb-in" --permission-mode manual --allowedTools "Read" "Write" "Edit" "Glob" "Grep" "Bash(python3 kb.py:*)" "Bash(git status:*)" "Bash(git add:*)" "Bash(git commit:*)" "Bash(git rm wiki/*)" >> "$HOME/kb-in.log" 2>&1
+0 7 * * * cd /절대/경로/my-kb && /절대/경로/claude -p "/kb-in" --model sonnet --permission-mode manual --allowedTools "Read" "Write" "Edit" "Glob" "Grep" "Bash(python3 kb.py:*)" "Bash(git status:*)" "Bash(git add:*)" "Bash(git commit:*)" "Bash(git rm wiki/*)" >> "$HOME/kb-in.log" 2>&1
 ```
 
 - **보고는 파일로 받아 둔다.** 보고는 화면에 찍히고 사라진다. 위 줄의 `>> "$HOME/kb-in.log"`가 그것을 받는다. 거기서
@@ -163,7 +163,8 @@ claude -p "/kb-in" --permission-mode manual --allowedTools "Read" "Write" "Edit"
 Hermes를 쓴다면 Hermes의 예약 기능(`hermes cron`)에 "kb-in 절차대로 인박스를 정리해 줘"를 걸어 둔다.
 Hermes 예약으로 돌려 보지는 않았다.
 
-값싼 모델로 돌려도 된다. 시험은 중간 등급 모델(`--model sonnet`)로 했다. 모델을 적지 않으면 그 기기의 기본 모델로 돈다.
+위 두 줄에는 시험한 중간 등급 모델(`--model sonnet`)을 적어 두었다. 빼면 그 기기의 기본 모델로 돌고, 기본이 큰
+모델이면 값이 두 배쯤 든다.
 
 ## 5. 사람이 보는 화면
 
