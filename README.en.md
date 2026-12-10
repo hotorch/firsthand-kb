@@ -242,7 +242,8 @@ python3 kb.py check
   `aliases` on wiki pages. When a wiki page matches, my notes linked to that page come up with it.
 - `index` rewrites `index.md`, the first screen a person looks at: notes and wiki pages by field, outputs waiting for a result, recent sources.
 - `check` reports broken links, duplicate names, a missing `summary`, notes marked `tested` without a result,
-  results that have not been fed back into a note, and notes that have never been used.
+  results that have not been fed back into a note, notes that have never been used, and front-matter values that
+  other tools cannot read because they lack quotes (such as `by: @creator_a`).
 
 The repo works without `kb.py`. An agent can find things by running `grep` over the `summary` lines.
 

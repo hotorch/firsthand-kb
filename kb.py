@@ -29,7 +29,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-VERSION = "0.1.5"
+VERSION = "0.1.6"
 TIERS = ("notes", "wiki", "sources", "outputs")
 OUTSIDE = ("notes", "wiki")  # 밖(MCP, HTTP)에 기본으로 보이는 층
 LABEL = {"notes": "노트", "wiki": "위키", "sources": "원천", "outputs": "결과물"}
@@ -89,6 +89,40 @@ def parse(text: str):
             rest = text[end + 4:]
             body = rest.split("\n", 1)[1] if "\n" in rest else ""
     return meta, body.lstrip("\n")
+
+
+def risky(text: str) -> list:
+    """따옴표 없이 적어서 다른 YAML 읽개(Obsidian 등)가 못 읽거나 잘라 읽는 머리말 값. [(키, 까닭)].
+    이 파일의 parse()는 그런 값도 읽지만, 같은 파일을 여는 다른 도구는 속성을 통째로 버리기도 한다."""
+    text = nfc(text.lstrip("﻿"))
+    end = text.find("\n---", 3) if text.startswith("---") else -1
+    found, key = [], ""
+    for line in text[3:end].splitlines() if end != -1 else []:
+        item = re.match(r"^\s*-\s+(.+)$", line)
+        m = None if item else re.match(r"^([A-Za-z_][\w-]*):[ \t]*(.*)$", line)
+        if m:
+            key, val = m.group(1), m.group(2).strip()
+        elif item and key:
+            val = item.group(1).strip()
+        else:
+            continue
+        flow = val.startswith("[") and val.endswith("]")
+        for v in ([x.strip() for x in val[1:-1].split(",")] if flow else [val]):
+            if not v or v[0] in "\"'":
+                continue
+            if v[0] in "@`!&*|>%{#" or (v[0] == "[" and not flow) or v.startswith("- "):
+                why = f"'{v[0]}'로 시작한다"
+            elif ": " in v:
+                why = "': '가 들었다"
+            elif v.endswith(":"):
+                why = "':'로 끝난다"
+            elif " #" in v:
+                why = "' #'부터 주석으로 잘린다"
+            else:
+                continue
+            if (key, why) not in found:
+                found.append((key, why))
+    return found
 
 
 def target(raw: str) -> str:
@@ -459,6 +493,8 @@ def check(root: Path):
                     elif note.get("status") == "seed":
                         warns.append(f"{note.rel}: 써 본 결과([[{d.slug}]])가 있는데 아직 seed다")
     for d in docs:
+        for key, why in risky(d.path.read_text(encoding="utf-8", errors="replace")):
+            warns.append(f"{d.rel}: {key} 값을 큰따옴표로 감싼다. {why} (Obsidian 같은 다른 도구가 못 읽는다)")
         summary = d.get("summary")
         if not summary:
             errors.append(f"{d.rel}: summary가 없다")
